@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashavanth RAMASSAMY — Projets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav id="navbar">
+    <div class="nav-logo">H.R</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="formations.html">Formation</a></li>
+      <li><a href="projets.html" class="active">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="veilles.html">Veilles</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Accueil</a>
+    <a href="competences.html">Compétences</a>
+    <a href="experiences.html">Expériences</a>
+    <a href="formations.html">Formation</a>
+    <a href="projets.html">Projets</a>
+    <a href="veilles.html">Veille</a>
+    <a href="contact.html">Contact</a>
+</div>
+  </div>
+</header>
+
+        <div class="project-card reveal"><div class="project-img"><div class="project-icon">🕹️</div><div class="project-overlay"></div><div class="project-label">JS / HTML / CSS</div></div><div class="project-body"><div class="project-title">Jeu Web en JavaScript</div><p class="project-desc">Développement d'un jeu interactif en JavaScript pur, avec gestion des événements, animations CSS et logique de jeu. Interface conçue en HTML/CSS sans framework.</p><div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">HTML5</span><span class="project-tag">CSS3</span><span class="project-tag">Game Logic</span></div></div></div>
+        <div class="project-card reveal"><div class="project-img" style="background:linear-gradient(135deg,#1a2a1a,#0d1a0d)"><div class="project-icon">🛒</div><div class="project-overlay"></div><div class="project-label">E-commerce</div></div><div class="project-body"><div class="project-title">Site E-commerce</div><p class="project-desc">Création et configuration d'un site e-commerce avec PrestaShop. Gestion des produits, des commandes, des thèmes et personnalisation de l'interface boutique.</p><div class="project-tags"><span class="project-tag">PrestaShop</span><span class="project-tag">PHP</span><span class="project-tag">MySQL</span><span class="project-tag">CSS</span></div></div></div>
+        <div class="project-card reveal"><div class="project-img" style="background:linear-gradient(135deg,#2a1a1a,#1a0d0d)"><div class="project-icon">🌐</div><div class="project-overlay"></div><div class="project-label">WordPress</div></div><div class="project-body"><div class="project-title">Site Web WordPress</div><p class="project-desc">Conception et déploiement d'un site web avec WordPress et Elementor. Création de pages, optimisation SEO de base, gestion des plugins et personnalisation du thème.</p><div class="project-tags"><span class="project-tag">WordPress</span><span class="project-tag">Elementor</span><span class="project-tag">PHP</span><span class="project-tag">HTML/CSS</span></div></div></div>
+        </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Hashavanth RAMASSAMY</div>
+  <div class="footer-text">© 2025 — Portfolio Technicien Support & Développeur Web</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (nav) nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(201,168,76,0.25)' : 'rgba(201,168,76,0.15)';
+  });
+</script>
+</body>
+</html>

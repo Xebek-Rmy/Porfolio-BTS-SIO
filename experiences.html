@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashavanth RAMASSAMY — Expériences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav id="navbar">
+    <div class="nav-logo">H.R</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="experiences.html" class="active">Expériences</a></li>
+      <li><a href="formations.html">Formation</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="veilles.html">Veilles</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Accueil</a>
+    <a href="competences.html">Compétences</a>
+    <a href="experiences.html">Expériences</a>
+    <a href="formations.html">Formation</a>
+    <a href="projets.html">Projets</a>
+    <a href="veilles.html">Veille</a>
+    <a href="contact.html">Contact</a>
+</div>
+</header>
+
+<main>
+  <section id="experience">
+    <div class="exp-container">
+      <div class="section-header reveal">
+        <div class="section-num">02</div>
+        <h2 class="section-title">Expériences</h2>
+      </div>
+      <div class="exp-timeline">
+        <div class="exp-item reveal">
+          <div class="exp-dot"></div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div><div class="exp-title">Technicien Support & Coordination Événementielle</div><div class="exp-company">Jeux Olympiques Paris 2024</div></div>
+              <span class="exp-period">2024 — 2 mois</span>
+            </div>
+            <ul class="exp-list">
+              <li>Accueil et support utilisateurs : orientation, information et assistance aux voyageurs sur les sites olympiques.</li>
+              <li>Supervision et régulation des flux pour garantir la fluidité des déplacements et la sécurité des zones d'accès.</li>
+              <li>Rédaction de rapports techniques et opérationnels sur les incidents et le déroulement des journées.</li>
+              <li>Coordination logistique et gestion du trafic — réactivité et gestion des priorités dans un environnement exigeant.</li>
+              <li>Gestion des situations d'urgence et résolution de problèmes en temps réel (incident management, communication interservices).</li>
+              <li>Utilisation d'outils numériques pour la communication, la planification et le suivi des opérations.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item reveal">
+          <div class="exp-dot"></div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div><div class="exp-title">Livreur</div><div class="exp-company">Livraison de commandes — Paris</div></div>
+              <span class="exp-period">2023 — 2024</span>
+            </div>
+            <ul class="exp-list">
+              <li>Respect des délais et des règles de sécurité — livraison des commandes dans les temps tout en appliquant les consignes de sécurité routière.</li>
+              <li>Courtoisie et sens du service lors de la remise des commandes — écoute des demandes et garantie d'un service rapide et agréable.</li>
+              <li>Maîtrise des itinéraires — bonne connaissance des trajets et optimisation des parcours pour une efficacité maximale.</li>
+              <li>Gestion des priorités et autonomie dans l'organisation quotidienne des tournées de livraison.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Hashavanth RAMASSAMY</div>
+  <div class="footer-text">© 2025 — Portfolio Technicien Support & Développeur Web</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (nav) nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(201,168,76,0.25)' : 'rgba(201,168,76,0.15)';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashavanth RAMASSAMY — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav id="navbar">
+    <div class="nav-logo">H.R</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="formations.html">Formation</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="veilles.html">Veilles</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Accueil</a>
+    <a href="competences.html">Compétences</a>
+    <a href="experiences.html">Expériences</a>
+    <a href="formations.html">Formation</a>
+    <a href="projets.html">Projets</a>
+    <a href="veilles.html">Veille</a>
+    <a href="contact.html">Contact</a>
+</div>
+</header>
+
+<main>
+  <section id="contact">
+    <div class="contact-container">
+      <div class="reveal">
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--white);margin-bottom:1rem;">Travaillons<br><span style="color:var(--gold)">ensemble.</span></h2>
+        <p style="color:#888;font-size:1rem;line-height:1.8;">Je suis actuellement à la recherche d'une alternance pour ma 2e année de BTS SIO. N'hésitez pas à me contacter pour discuter d'une opportunité.</p>
+        <div style="margin-top:2rem;">
+          <div style="font-size:0.8rem;color:#555;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.8rem;">Rythme d'alternance</div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <div style="background:#1a1a1a;border:1px solid rgba(201,168,76,0.2);padding:0.8rem 1.2rem;border-radius:4px;font-size:0.9rem;color:var(--gold);">🏢 3 jours en entreprise</div>
+            <div style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.08);padding:0.8rem 1.2rem;border-radius:4px;font-size:0.9rem;color:#ccc;">📚 2 jours en cours</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-links reveal">
+        <a href="tel:0698589852" class="contact-link"><div class="contact-link-icon">📞</div><div class="contact-link-info"><div class="contact-link-label">Téléphone</div><div class="contact-link-value">06 98 58 98 52</div></div></a>
+        <a href="mailto:hashavanth.rmy@gmail.com" class="contact-link"><div class="contact-link-icon">✉️</div><div class="contact-link-info"><div class="contact-link-label">Email</div><div class="contact-link-value">hashavanth.rmy@gmail.com</div></div></a>
+        <a href="https://www.linkedin.com/in/hashavanth-ramassamy-a3001338b" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <div class="contact-link-icon">🔗</div>
+          <div class="contact-link-info">
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">hashavanth-ramassamy</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link"><div class="contact-link-icon">📍</div><div class="contact-link-info"><div class="contact-link-label">Localisation</div><div class="contact-link-value">Paris, Île-de-France</div></div></a>
+        <a href="#" class="contact-link"><div class="contact-link-icon">🎓</div><div class="contact-link-info"><div class="contact-link-label">École</div><div class="contact-link-value">H3 Hitema — BTS SIO SLAM</div></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Hashavanth RAMASSAMY</div>
+  <div class="footer-text">© 2025 — Portfolio Technicien Support & Développeur Web</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (nav) nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(201,168,76,0.25)' : 'rgba(201,168,76,0.15)';
+  });
+</script>
+</body>
+</html>

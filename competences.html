@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashavanth RAMASSAMY — Compétences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav id="navbar">
+    <div class="nav-logo">H.R</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html" class="active">Compétences</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="formations.html">Formation</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="veilles.html">Veilles</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+ <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Accueil</a>
+    <a href="competences.html">Compétences</a>
+    <a href="experiences.html">Expériences</a>
+    <a href="formations.html">Formation</a>
+    <a href="projets.html">Projets</a>
+    <a href="veilles.html">Veille</a>
+    <a href="contact.html">Contact</a>
+</div>
+</header>
+
+<main>
+  <section id="skills">
+    <div class="skills-container">
+      <div class="section-header reveal">
+        <div class="section-num">03</div>
+        <h2 class="section-title">Compétences</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <div class="skill-group-title">Développement Web</div>
+          <div class="skill-item"><span class="skill-name">HTML / CSS</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">JavaScript</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">WordPress</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">PrestaShop</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Système & Réseaux</div>
+          <div class="skill-item"><span class="skill-name">Montage / Démontage PC</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Gestion serveurs locaux</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:60%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">MySQL / BDD</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">XAMPP / WAMP</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Design & 3D</div>
+          <div class="skill-item"><span class="skill-name">Figma (UI/UX)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Prototypage interactif</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">SolidWorks 2018</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:60%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Modélisation 3D</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div></div>
+        </div>
+      </div>
+      <div style="margin-top:3rem;" class="reveal">
+        <div style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;font-weight:600;">Outils & Logiciels</div>
+        <div class="tools-grid">
+          <div class="tool-badge">Figma</div><div class="tool-badge">Visual Studio Code</div><div class="tool-badge">WordPress (Elementor)</div>
+          <div class="tool-badge">SolidWorks 2018</div><div class="tool-badge">PrestaShop</div><div class="tool-badge">XAMPP / WAMP</div>
+          <div class="tool-badge">MySQL</div><div class="tool-badge">Git / GitHub</div><div class="tool-badge">Microsoft Office</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Hashavanth RAMASSAMY</div>
+  <div class="footer-text">© 2025 — Portfolio Technicien Support & Développeur Web</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (nav) nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(201,168,76,0.25)' : 'rgba(201,168,76,0.15)';
+  });
+</script>
+</body>
+</html>
